@@ -1,0 +1,29 @@
+class Solution:
+ 
+    def mergeSort(self, arr, l, r):
+        if l < r:
+            m = l + (r - 1) // 2
+            self.mergSort(arr, l, m)
+            self.mergeSort(arr, m + 1, r)
+            self.merge(arr, l, m, r)
+        return arr
+    def merge(self, arr, l, m, r):
+        temp = []
+        left, right = l, m + 1
+        while left <= m and right <= r:
+            if arr[left] <= arr[right]:
+                temp.append(arr[left])
+                left +=1
+            else:
+                temp.append(arr[right])
+                right += 1
+            k += 1
+        while left <= m:
+            temp.append(arr[left])
+            left += 1
+        while right <= r:
+            temp.append(arr[right])
+            right += 1
+        for i in range(l, r + 1):
+            arr[i] = temp[i - 1]
+        return arr
